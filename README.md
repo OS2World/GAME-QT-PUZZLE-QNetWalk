@@ -1,3 +1,16 @@
+# QNetWalk for ArcaOS and OS/2 (Qt 6)
+
+Turn the pieces of cable until every computer is connected to the server. No sound in this build.
+
+* Original: https://github.com/AMDmi3/qnetwalk, version 1.9.0.
+* Licence: GPL-2.0 (COPYING).
+* **Alt+Enter** switches between full screen and window, **Ctrl+X** quits.
+* Needs the `qt6-qtbase`, `qt6-qtbase-gui` and `libcx` packages.
+* Build on ArcaOS with `compile.cmd` (needs `gcc-c++`, `make`, `qt6-qtbase-devel`).
+* Tried only in an ArcaOS virtual machine.
+
+---
+
 <a href="https://repology.org/metapackage/qnetwalk"><img src="https://repology.org/badge/vertical-allrepos/qnetwalk.svg" alt="Packaging status" align="right"></a>
 
 [![CI](https://github.com/AMDmi3/qnetwalk/actions/workflows/ci.yml/badge.svg)](https://github.com/AMDmi3/qnetwalk/actions/workflows/ci.yml)

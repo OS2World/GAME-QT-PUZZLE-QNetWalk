@@ -1,0 +1,50 @@
+# Qt 6 build for OS/2 and ArcaOS (needs gcc-c++, make and qt6-qtbase-devel).
+# A plain Makefile: qmake cannot parse the include paths of this GCC.
+SHELL = /@unixroot/usr/bin/sh
+export SHELL
+QT = /@unixroot/usr/lib/qt6
+CXXFLAGS = $(EXTRAINC) -std=c++17 -O2 -Zomf -march=i686 -mstackrealign -DQT_NO_IPV6 -DQT_NO_DEBUG \
+           -I. -I$(QT)/include -I$(QT)/include/QtWidgets -I$(QT)/include/QtGui -I$(QT)/include/QtCore \
+           -Isrc '-DDATADIR="."' '-DVERSION="1.9.0"' -DENABLE_NLS
+LDFLAGS = -Zomf -Zstack 0x2000 -Zhigh-mem -Zlinker "DISABLE 1121" -Zlinker /PM:PM -Zno-fork
+LIBS = $(EXTRALIB) -L$(QT)/lib -lQt6Widgets_dll -lQt6Gui_dll -lQt6Core_dll -lpthread -lcx
+OBJS = main.obj mainwindow.obj cell.obj moc_mainwindow.obj moc_cell.obj qrc_qnetwalk.obj
+
+qnetwalk.exe: $(OBJS)
+	g++ $(LDFLAGS) -o $@ $(OBJS) $(LIBS)
+
+.PHONY: qm
+qm:
+	$(QT)/bin/lrelease.exe -silent translations/qnetwalk_bn.ts -qm translations/qnetwalk_bn.qm
+	$(QT)/bin/lrelease.exe -silent translations/qnetwalk_de.ts -qm translations/qnetwalk_de.qm
+	$(QT)/bin/lrelease.exe -silent translations/qnetwalk_es.ts -qm translations/qnetwalk_es.qm
+	$(QT)/bin/lrelease.exe -silent translations/qnetwalk_fr.ts -qm translations/qnetwalk_fr.qm
+	$(QT)/bin/lrelease.exe -silent translations/qnetwalk_it.ts -qm translations/qnetwalk_it.qm
+	$(QT)/bin/lrelease.exe -silent translations/qnetwalk_nl.ts -qm translations/qnetwalk_nl.qm
+	$(QT)/bin/lrelease.exe -silent translations/qnetwalk_pl.ts -qm translations/qnetwalk_pl.qm
+	$(QT)/bin/lrelease.exe -silent translations/qnetwalk_pt_BR.ts -qm translations/qnetwalk_pt_BR.qm
+	$(QT)/bin/lrelease.exe -silent translations/qnetwalk_ru.ts -qm translations/qnetwalk_ru.qm
+	$(QT)/bin/lrelease.exe -silent translations/qnetwalk_tr.ts -qm translations/qnetwalk_tr.qm
+	$(QT)/bin/lrelease.exe -silent translations/qnetwalk_ua.ts -qm translations/qnetwalk_ua.qm
+	$(QT)/bin/lrelease.exe -silent translations/qnetwalk_zh_CN.ts -qm translations/qnetwalk_zh_CN.qm
+
+%.obj: %.cpp
+	g++ $(CXXFLAGS) -c -o $@ $<
+
+main.obj: src/main.cpp 
+	g++ $(CXXFLAGS) -c -o $@ src/main.cpp
+
+mainwindow.obj: src/mainwindow.cpp 
+	g++ $(CXXFLAGS) -c -o $@ src/mainwindow.cpp
+
+cell.obj: src/cell.cpp 
+	g++ $(CXXFLAGS) -c -o $@ src/cell.cpp
+
+moc_mainwindow.cpp: src/mainwindow.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_cell.cpp: src/cell.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+qrc_qnetwalk.cpp: qnetwalk.qrc qm
+	$(QT)/bin/rcc.exe -name qnetwalk qnetwalk.qrc -o $@

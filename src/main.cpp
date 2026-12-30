@@ -2,6 +2,7 @@
 //  qnetwalk/main.cpp
 //  Copyright (C) 2004-2013, Andi Peredri <andi@ukr.net>
 
+#include "os2keys.h"
 #include <QApplication>
 #if defined(ENABLE_NLS)
 #	include <QLocale>
@@ -30,6 +31,7 @@ int main(int argc, char ** argv)
     }
 
     QApplication app(argc, argv);
+    new Os2Keys(&app);
     
 #if defined(ENABLE_NLS)
     QString appdir   = app.applicationDirPath();
