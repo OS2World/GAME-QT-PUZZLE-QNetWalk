@@ -1,4 +1,4 @@
-QT += widgets
+QT += widgets multimedia
 SOURCES = src/main.cpp src/mainwindow.cpp src/cell.cpp
 HEADERS = src/mainwindow.h src/cell.h
 RESOURCES = qnetwalk.qrc

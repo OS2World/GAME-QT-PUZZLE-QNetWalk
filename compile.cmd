@@ -5,4 +5,4 @@ set EMXOMFLD_TYPE=WLINK
 set EMXOMFLD_LINKER=wl.exe
 set EMXOMFLD_PRELINK=0
 set PATH=C:\usr\bin;%PATH%
-make -B -C . -f Makefile.os2 > compile.log 2>&1
+make -C . -f Makefile.os2 > compile.log 2>&1

@@ -4,10 +4,10 @@ SHELL = /@unixroot/usr/bin/sh
 export SHELL
 QT = /@unixroot/usr/lib/qt6
 CXXFLAGS = $(EXTRAINC) -std=c++17 -O2 -Zomf -march=i686 -mstackrealign -DQT_NO_IPV6 -DQT_NO_DEBUG \
-           -I. -I$(QT)/include -I$(QT)/include/QtWidgets -I$(QT)/include/QtGui -I$(QT)/include/QtCore \
-           -Isrc '-DDATADIR="."' '-DVERSION="1.9.0"' -DENABLE_NLS
+           -I. -I$(QT)/include -I$(QT)/include/QtMultimedia -I$(QT)/include/QtNetwork -I$(QT)/include/QtWidgets -I$(QT)/include/QtGui -I$(QT)/include/QtCore \
+           -Isrc '-DDATADIR="."' '-DVERSION="1.9.0"' -DENABLE_NLS -DENABLE_SOUND
 LDFLAGS = -Zomf -Zstack 0x2000 -Zhigh-mem -Zlinker "DISABLE 1121" -Zlinker /PM:PM -Zno-fork
-LIBS = $(EXTRALIB) -L$(QT)/lib -lQt6Widgets_dll -lQt6Gui_dll -lQt6Core_dll -lpthread -lcx
+LIBS = $(EXTRALIB) -L$(QT)/lib -lQt6Multimedia_dll -lQt6Network_dll -lQt6Widgets_dll -lQt6Gui_dll -lQt6Core_dll -lpthread -lcx
 OBJS = main.obj mainwindow.obj cell.obj moc_mainwindow.obj moc_cell.obj qrc_qnetwalk.obj
 
 qnetwalk.exe: $(OBJS)

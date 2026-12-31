@@ -5,8 +5,8 @@ Turn the pieces of cable until every computer is connected to the server. No sou
 * Original: https://github.com/AMDmi3/qnetwalk, version 1.9.0.
 * Licence: GPL-2.0 (COPYING).
 * **Alt+Enter** switches between full screen and window, **Ctrl+X** quits.
-* Needs the `qt6-qtbase`, `qt6-qtbase-gui` and `libcx` packages.
-* Build on ArcaOS with `compile.cmd` (needs `gcc-c++`, `make`, `qt6-qtbase-devel`).
+* Needs the `qt6-qtbase`, `qt6-qtbase-gui`, `qt6-qtmultimedia` and `libcx` packages.
+* Build on ArcaOS with `compile.cmd` (needs `gcc-c++`, `make`, `qt6-qtbase-devel`, `qt6-qtmultimedia-devel`).
 * Tried only in an ArcaOS virtual machine.
 
 ---
